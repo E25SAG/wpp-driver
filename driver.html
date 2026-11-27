@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WPP & CNX — พอร์ทัลสำหรับคนขับ (Driver Portal)</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    .driver-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .auth-box {
+      max-width: 440px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .driver-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .driver-badge-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .driver-badge-id img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center -10%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .toggle-group-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .big-toggle-btn {
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .big-toggle-btn .emoji {
+      font-size: 1.5rem;
+    }
+
+    .big-toggle-btn.active-wpp {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.16);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+    }
+
+    .big-toggle-btn.active-cnx {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .big-toggle-btn.active-online {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .big-toggle-btn.active-busy {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+    }
+
+    /* ตารางเลือกชั่วโมงว่างของคนขับ */
+    .driver-hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .driver-hour-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .driver-hour-btn.is-free {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    .quick-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .save-toast {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      font-size: 0.85rem;
+      text-align: center;
+      display: none;
+    }
+
+    .admin-car-tabs {
+      display: none;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-car-tabs button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-car-tabs button.active {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div style="display: flex; gap: 8px;">
+        <a href="index.html" class="control-pill" style="text-decoration: none;">← หน้าเชียงใหม่</a>
+        <a href="wiangpapao.html" class="control-pill" style="text-decoration: none;">หน้าเวียงป่าเป้า</a>
+      </div>
+      <div class="nav-controls">
+        <button id="theme-toggle" class="control-pill" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="driver-container">
+
+    <!-- หน้าจอที่ 1: ลงชื่อเข้าใช้เฉพาะคนขับ -->
+    <section id="driver-login-section" class="mib-card auth-box">
+      <h2 style="font-size: 1.3rem; margin-bottom: 8px;">พอร์ทัลสำหรับคนขับรถ</h2>
+      <p id="auth-status-msg" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 22px; line-height: 1.6;">
+        กรุณาลงชื่อเข้าใช้ด้วยบัญชี Google (Gmail) ของคนขับ เพื่อตั้งค่าสถานะและช่วงเวลาว่างของรถคุณ
+      </p>
+
+      <button type="button" id="btn-google-driver-login" class="btn-google-login" style="width: 100%; justify-content: center; padding: 13px; font-size: 0.95rem;">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20" height="20" />
+        <span>ลงชื่อเข้าใช้ด้วย Google</span>
+      </button>
+
+      <div id="unauthorized-alert" style="display: none; margin-top: 18px; padding: 14px; border-radius: 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 0.84rem; line-height: 1.6;">
+        อีเมล <strong id="unauth-email-text"></strong> ยังไม่ได้รับสิทธิ์เป็นคนขับในระบบ<br>
+        <button type="button" id="btn-unauth-signout" class="control-pill" style="margin-top: 10px;">สลับบัญชี Google</button>
+      </div>
+    </section>
+
+    <!-- หน้าจอที่ 2: แผงควบคุมหลักของคนขับ -->
+    <section id="driver-dashboard-section" style="display: none;">
+
+      <div id="admin-car-tabs" class="admin-car-tabs">
+        <button type="button" data-switch-car="city" class="active">จัดการ Honda City</button>
+        <button type="button" data-switch-car="civic">จัดการ Civic RS</button>
+      </div>
+
+      <div class="mib-card driver-header-bar">
+        <div class="driver-badge-id">
+          <img id="dash-driver-avatar" src="https://s.imgz.io/2026/11/26/DriverCityc67790b90c6c7684.png" alt="Driver">
+          <div>
+            <h2 id="dash-car-title" style="font-size: 1.15rem;">HONDA CITY TURBO (ดำ)</h2>
+            <p id="dash-car-plate" style="font-size: 0.82rem; color: var(--text-secondary);">ทะเบียน ขท 1604 เชียงราย</p>
+            <p id="dash-user-email" style="font-size: 0.75rem; color: #34d399; margin-top: 2px;"></p>
+          </div>
+        </div>
+        <button type="button" id="btn-driver-logout" class="control-pill">ออกจากระบบ</button>
+      </div>
+
+      <!-- กล่องที่ 1: เลือกพื้นที่ปฏิบัติงานปัจจุบัน -->
+      <div class="mib-card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span>1. ตอนนี้คุณอยู่ที่จังหวัด/อำเภอไหน?</span>
+          <span style="font-size: 0.75rem; color: var(--text-secondary);">ซิงก์ทันที</span>
+        </div>
+
+        <div class="toggle-group-grid">
+          <button type="button" id="btn-zone-wpp" class="big-toggle-btn">
+            <span class="emoji">🏔️</span>
+            <span>อยู่ อ.เวียงป่าเป้า</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">โชว์รถในหน้าเวียงป่าเป้า</span>
+          </button>
+
+          <button type="button" id="btn-zone-cnx" class="big-toggle-btn">
+            <span class="emoji">🏙️</span>
+            <span>อยู่ จ.เชียงใหม่</span>
+            <span style="font-size: 0.72rem; opacity: 0.8;">โชว์รถในหน้าเชียงใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- กล่องที่ 2: สถานะรับงานปัจจุบัน & พิกัดล่าสุด -->
+      <div class="mib-card" style="margin-bottom: 18px;">
+        <div class="card-title">
+          <span>2. สถานะปัจจุบัน & พิกัดจุดจอดล่าสุด</span>
+        </div>
+
+        <div class="toggle-group-grid" style="margin-bottom: 16px;">
+          <button type="button" id="btn-status-online" class="big-toggle-btn">
+            <span class="emoji">🟢</span>
+            <span>ว่างพร้อมรับงาน</span>
+          </button>
+
+          <button type="button" id="btn-status-busy" class="big-toggle-btn">
+            <span class="emoji">🔴</span>
+            <span>ไม่ว่าง / ติดภารกิจ</span>
+          </button>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label class="form-label" for="driver-location-input">ระบุจุดจอดหรือพื้นที่ล่าสุด (แสดงให้ลูกค้าเห็น)</label>
+          <div class="input-row">
+            <input type="text" id="driver-location-input" class="mib-input" placeholder="เช่น หน้าตลาดเวียงป่าเป้า, สนามบินเชียงใหม่" />
+            <button type="button" id="btn-driver-gps" class="btn-action-sm">📍 ดึง GPS</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-save-location" class="btn-submit-booking" style="margin-top: 8px; background: #10b981; color: #fff;">
+          บันทึกพิกัดล่าสุด
+        </button>
+      </div>
+
+      <!-- กล่องที่ 3: ตั้งค่าช่วงวันและเวลาว่างของคนขับ -->
+      <div class="mib-card">
+        <div class="card-title">
+          <span>3. ตั้งค่าช่วงวันที่ & เวลาที่ว่างรับงาน</span>
+          <span style="font-size: 0.75rem; color: #34d399;">ลูกค้าเห็นเฉพาะเวลาที่เปิดว่าง</span>
+        </div>
+
+        <div class="toggle-group-grid" style="margin-bottom: 14px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="sched-start-date">ตั้งแต่วันที่</label>
+            <input type="date" id="sched-start-date" class="mib-input" />
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="sched-end-date">ถึงวันที่</label>
+            <input type="date" id="sched-end-date" class="mib-input" />
+          </div>
+        </div>
+
+        <label class="form-label">แตะเลือกชั่วโมงที่ว่าง (สีเขียว = ว่างรับงาน / สีเทา = ไม่ว่าง)</label>
+        <div class="quick-preset-row">
+          <button type="button" id="btn-preset-all" class="chip-btn">เลือกว่างทั้งวัน (06:00–22:00)</button>
+          <button type="button" id="btn-preset-afterwork" class="chip-btn">ว่างนอกเวลาราชการ (เช้า + เย็น)</button>
+          <button type="button" id="btn-preset-clear" class="chip-btn">ปิดไม่ว่างทั้งหมด</button>
+        </div>
+
+        <div id="driver-hours-grid" class="driver-hours-grid"></div>
+
+        <button type="button" id="btn-save-schedule" class="btn-submit-booking" style="margin-top: 16px; background: #10b981; color: #fff;">
+          บันทึกตารางเวลาว่างขึ้นหน้าเว็บ
+        </button>
+
+        <div id="driver-save-toast" class="save-toast">
+          ✓ อัปเดตตารางเวลาและสถานะเรียบร้อย! ลูกค้าเห็นข้อมูลใหม่ทันทีแล้ว
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="js/driver.js"></script>
+</body>
+</html>

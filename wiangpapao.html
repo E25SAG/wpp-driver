@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WPP DRIVER — บริการรับส่ง VIP เวียงป่าเป้า</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/wiangpapao.css" />
+</head>
+<body>
+
+  <!-- Minimal Top Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="control-pill" style="text-decoration: none;">
+        ← กลับหน้าเชียงใหม่ (CNX)
+      </a>
+
+      <div class="nav-controls">
+        <a href="driver.html" class="control-pill" style="text-decoration: none; font-size: 0.78rem;">
+          🔑 สำหรับคนขับ
+        </a>
+        <button id="theme-toggle" class="control-pill" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wpp-main">
+
+    <div id="wpp-zone-alert" class="wpp-alert-banner" style="display: none;">
+      <span class="alert-dot warning"></span>
+      <span id="wpp-zone-alert-text">รถไม่ว่าง ณ เวลานี้</span>
+    </div>
+
+    <!-- =========================================================
+         CINEMATIC HERO STAGE (WPP DRIVER DUO)
+         ========================================================= -->
+    <section id="wpp-stage" class="wpp-stage">
+      <div class="wpp-top-badge-wrap">
+        <div class="wpp-top-pill">VIP PRIVATE TRANSFER • WIANG PA PAO</div>
+        <div class="wpp-top-features">
+          <span>รับ–ส่งสนามบิน</span>
+          <span>•</span>
+          <span>เดินทางข้ามจังหวัด</span>
+          <span>•</span>
+          <span>เหมารายวัน</span>
+        </div>
+      </div>
+
+      <div id="wpp-center-header" class="wpp-center-header">
+        <h1 class="wpp-brand-title">WPP DRIVER</h1>
+        <p class="wpp-brand-sub">บริการรับส่ง VIP เวียงป่าเป้า</p>
+      </div>
+
+      <div id="wpp-model-callout" class="wpp-model-callout">HONDA CITY</div>
+
+      <div class="wpp-duo-arena">
+        <!-- ฝั่งซ้าย: Honda City Turbo (ดำ) -->
+        <div id="side-city" class="fighter-side side-city" title="คลิกเพื่อเลือก Honda City">
+          <img
+            class="car-img"
+            src="https://s.imgz.io/2026/11/26/City4617c962d1bcb668.png"
+            alt="Honda City Turbo"
+          />
+          <img
+            class="driver-img"
+            src="https://s.imgz.io/2026/11/26/DriverCityc67790b90c6c7684.png"
+            alt="คนขับ Honda City"
+          />
+        </div>
+
+        <!-- ฝั่งขวา: Honda Civic RS (ขาว) -->
+        <div id="side-civic" class="fighter-side side-civic" title="คลิกเพื่อเลือก Honda Civic RS">
+          <img
+            class="car-img"
+            src="https://s.imgz.io/2026/11/26/Civic35069bb780a7628f.png"
+            alt="Honda Civic RS"
+          />
+          <img
+            class="driver-img"
+            src="https://s.imgz.io/2026/11/26/DriverCivic5d50597007583e69.png"
+            alt="คนขับ Honda Civic RS"
+          />
+        </div>
+      </div>
+
+      <div class="wpp-bottom-cta">
+        <button type="button" id="btn-scroll-book" class="btn-book-hero">เช็กคิวว่าง & ติดต่อรถ</button>
+        <div class="selected-hint-row">
+          <span id="selected-car-label">แตะที่รถหรือคนขับเพื่อเลือกคันที่ต้องการ (หรือดูคิวว่างทั้ง 2 คัน)</span>
+          <button type="button" id="btn-reset-car" class="btn-reset-car">ดูรถทั้ง 2 คัน</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCHEDULE CHECKER, FARE ESTIMATOR & DIRECT CONTACT
+         ========================================================= -->
+    <section id="booking-section" class="booking-section">
+
+      <!-- การ์ดสถานะคนขับทั้ง 2 คันแบบ Real-time -->
+      <div class="fleet-status-grid">
+        <div class="fleet-card" data-car="city">
+          <div class="fleet-top">
+            <strong>HONDA CITY TURBO (ดำ)</strong>
+            <span id="status-pill-city" class="pill-online">● ว่างพร้อมรับงาน</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);">
+            📍 พิกัดล่าสุด: <span id="location-city">อ.เวียงป่าเป้า</span><br />
+            💰 เรทราคา: เริ่มต้น ฿40 + ฿9/กม.
+          </div>
+        </div>
+
+        <div class="fleet-card" data-car="civic">
+          <div class="fleet-top">
+            <strong>HONDA CIVIC RS (ขาว)</strong>
+            <span id="status-pill-civic" class="pill-online">● ว่างพร้อมรับงาน</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);">
+            📍 พิกัดล่าสุด: <span id="location-civic">อ.เวียงป่าเป้า</span><br />
+            💰 เรทราคา: เริ่มต้น ฿50 + ฿12/กม.
+          </div>
+        </div>
+      </div>
+
+      <!-- กล่องเช็กเวลาว่างและคำนวณราคา (ไม่ต้องล็อกอิน) -->
+      <div id="wpp-booking-form" class="mib-card">
+        <div class="card-title">
+          <span>เช็กตารางเวลาว่าง & ประมาณการค่าโดยสาร</span>
+          <span style="font-size: 0.75rem; color: var(--text-secondary);">ไม่ต้องสมัครสมาชิก</span>
+        </div>
+
+        <div class="main-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="wpp-car-select">เลือกรถที่ต้องการเช็กคิว</label>
+              <select id="wpp-car-select" class="mib-input">
+                <option value="any">ดูคิวว่างทั้ง 2 คัน (คันไหนว่างก็ไปได้)</option>
+                <option value="city">Honda City Turbo (ดำ) — ขท 1604</option>
+                <option value="civic">Honda Civic RS (ขาว) — 7ขธ 2509</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wpp-date">เลือกวันที่ต้องการเดินทาง</label>
+              <input type="date" id="wpp-date" class="mib-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ช่วงเวลาที่คนขับเปิดรับงาน (ช่องที่ขีดฆ่าคือไม่ว่าง)</label>
+              <div id="timeslot-grid" class="timeslot-grid"></div>
+              <div id="slot-availability-note" style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 8px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="wpp-origin">จุดรับ (ในพื้นที่เวียงป่าเป้า)</label>
+              <input type="text" id="wpp-origin" class="mib-input" placeholder="เช่น หน้าโรงเรียน, ตลาดเวียงป่าเป้า, ปั๊ม ปตท." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wpp-dest">จุดส่ง (ปลายทาง)</label>
+              <input type="text" id="wpp-dest" class="mib-input" placeholder="เช่น แม่ขะจาน, ตัวเมืองเชียงราย, สนามบินเชียงใหม่" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wpp-km">ระยะทางโดยประมาณ (กม.)</label>
+              <input type="number" id="wpp-km" class="mib-input" value="10" min="1" step="0.5" />
+            </div>
+
+            <div class="fare-result-box">
+              <div>
+                <div class="fare-meta">ประมาณการค่าโดยสาร</div>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">กดติดต่อคนขับด้านล่างได้ทันที</div>
+              </div>
+              <div class="fare-price-wrap">
+                <div id="wpp-fare-display" class="fare-price">฿130 – ฿170</div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-wpp-copy-summary" class="copy-summary-btn" style="margin-top: 14px;">
+              📋 คัดลอกรายละเอียดเส้นทาง วันเวลา และราคา
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           DIRECT DRIVER CONTACT (ติดต่อโดยตรง โทร / LINE)
+           ========================================================= -->
+      <section class="wpp-direct-contact-wrap">
+        <div class="wpp-direct-header">
+          <span class="wpp-direct-title">ติดต่อคนขับโดยตรง (Direct Contact)</span>
+          <span class="wpp-direct-sub">กดปุ่ม LINE ระบบจะคัดลอกรายละเอียดที่เลือกไว้ให้พร้อมวางส่งทันที</span>
+        </div>
+
+        <div class="wpp-direct-grid">
+          <!-- ช่องทางติดต่อคันที่ 1: Honda City Turbo (ดำ) -->
+          <div class="mib-card wpp-contact-card" data-car="city">
+            <div class="wpp-contact-head">
+              <div>
+                <strong>HONDA CITY TURBO (ดำ)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">ทะเบียน ขท 1604 เชียงราย</div>
+              </div>
+              <span id="contact-pill-city" class="pill-online">สายตรง</span>
+            </div>
+
+            <div class="wpp-contact-actions">
+              <a href="tel:+66642766090" class="contact-btn">
+                <span class="contact-btn-left">
+                  <span class="contact-icon icon-call">📞</span>
+                  <span>โทรติดต่อ</span>
+                </span>
+                <span>↗</span>
+              </a>
+
+              <a href="https://line.me/ti/p/_bHHpo9x6k" target="_blank" rel="noopener" class="contact-btn btn-direct-line" data-car="city">
+                <span class="contact-btn-left">
+                  <span class="contact-icon icon-line">LINE</span>
+                  <span>ทักแชท LINE</span>
+                </span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- ช่องทางติดต่อคันที่ 2: Honda Civic RS (ขาว) -->
+          <div class="mib-card wpp-contact-card" data-car="civic">
+            <div class="wpp-contact-head">
+              <div>
+                <strong>HONDA CIVIC RS (ขาว)</strong>
+                <div style="font-size: 0.78rem; color: var(--text-secondary);">ทะเบียน 7ขธ 2509 กรุงเทพฯ</div>
+              </div>
+              <span id="contact-pill-civic" class="pill-online">สายตรง</span>
+            </div>
+
+            <div class="wpp-contact-actions">
+              <a href="tel:+66952302308" class="contact-btn">
+                <span class="contact-btn-left">
+                  <span class="contact-icon icon-call">📞</span>
+                  <span>โทรติดต่อ</span>
+                </span>
+                <span>↗</span>
+              </a>
+
+              <a href="https://line.me/ti/p/c0t8rjZAVW" target="_blank" rel="noopener" class="contact-btn btn-direct-line" data-car="civic">
+                <span class="contact-btn-left">
+                  <span class="contact-icon icon-line">LINE</span>
+                  <span>ทักแชท LINE</span>
+                </span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script type="module" src="js/wiangpapao.js"></script>
+</body>
+</html>

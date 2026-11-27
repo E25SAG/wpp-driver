@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CNX — Private Chauffeur Service</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+
+  <!-- Splash Screen Backdrop & Animated CNX Logo -->
+  <div id="splash-backdrop"></div>
+  <img 
+    id="hero-logo" 
+    src="https://s.imgz.io/2026/11/26/CNX7a110292a4202d3d.png" 
+    alt="CNX Logo" 
+  />
+  <div id="logo-flare"></div>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Minimal Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo-placeholder"></div>
+
+        <div class="nav-controls">
+          <a href="wiangpapao.html" class="btn-wiangpapao" data-i18n="wiangpapaoBtn">
+            สำหรับลูกค้าเวียงป่าเป้า →
+          </a>
+
+          <select id="lang-select" class="control-pill" aria-label="Language">
+            <option value="en">🇬🇧 EN</option>
+            <option value="th">🇹🇭 ไทย</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
+          </select>
+
+          <button id="theme-toggle" class="control-pill" aria-label="Toggle Theme">☀️</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         DYNAMIC CHIANG MAI STAGE (2 คัน / 1 คัน / มืดเมื่อไม่พร้อมบริการ)
+         ========================================================= -->
+    <section id="cnx-dynamic-stage" class="cnx-showcase-stage state-offline">
+      
+      <!-- ป้ายแจ้งเตือนเมื่อไม่มีรถพร้อมให้บริการในเชียงใหม่ -->
+      <div id="cnx-offline-overlay" class="cnx-offline-overlay">
+        <div class="cnx-offline-badge">
+          <span class="offline-dot"></span>
+          <span data-i18n="fleetOfflineMsg">รถไม่พร้อมให้บริการเวลานี้</span>
+        </div>
+        <p class="cnx-offline-sub" data-i18n="fleetOfflineSub">
+          ขณะนี้รถทั้ง 2 คันประจำการอยู่นอกพื้นที่ สามารถคำนวณราคาด้านล่างหรือติดต่อสอบถามคิวล่วงหน้าได้
+        </p>
+      </div>
+
+      <!-- เวทีแสดงรถและคนขับ (ซ้าย City / ขวา Civic) -->
+      <div id="cnx-duo-arena" class="cnx-duo-arena">
+        
+        <!-- ฝั่งซ้าย: Honda City Turbo -->
+        <div id="cnx-unit-city" class="cnx-fighter-side cnx-side-city" data-car="city">
+          <img class="cnx-car-img" src="https://s.imgz.io/2026/11/26/City4617c962d1bcb668.png" alt="Honda City Turbo" />
+          <img class="cnx-driver-img" src="https://s.imgz.io/2026/11/26/DriverCityc67790b90c6c7684.png" alt="Honda City Driver" />
+          <div class="cnx-unit-caption">
+            <div class="cnx-car-name">HONDA CITY TURBO</div>
+            <div class="cnx-unit-btns">
+              <a href="tel:+66642766090" class="cnx-action-pill call">
+                <span>📞</span> <span data-i18n="callDriverBtn">โทรติดต่อ</span>
+              </a>
+              <a href="https://line.me/ti/p/_bHHpo9x6k" target="_blank" rel="noopener" class="cnx-action-pill line">
+                <span>LINE</span> <span data-i18n="addLineBtn">แอดไลน์</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: Honda Civic RS -->
+        <div id="cnx-unit-civic" class="cnx-fighter-side cnx-side-civic" data-car="civic">
+          <img class="cnx-car-img" src="https://s.imgz.io/2026/11/26/Civic35069bb780a7628f.png" alt="Honda Civic RS" />
+          <img class="cnx-driver-img" src="https://s.imgz.io/2026/11/26/DriverCivic5d50597007583e69.png" alt="Honda Civic RS Driver" />
+          <div class="cnx-unit-caption">
+            <div class="cnx-car-name">HONDA CIVIC RS</div>
+            <div class="cnx-unit-btns">
+              <a href="tel:+66952302308" class="cnx-action-pill call">
+                <span>📞</span> <span data-i18n="callDriverBtn">โทรติดต่อ</span>
+              </a>
+              <a href="https://line.me/ti/p/c0t8rjZAVW" target="_blank" rel="noopener" class="cnx-action-pill line">
+                <span>LINE</span> <span data-i18n="addLineBtn">แอดไลน์</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Hero Header -->
+      <header class="hero-header">
+        <div class="badge-status">
+          <span class="status-dot"></span>
+          <span data-i18n="statusBadge">CHIANG MAI PRIVATE CHAUFFEUR</span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">Honda Civic RS • Instant Fare</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          No registration required. Pin your locations on the map or enter distance in Chiang Mai and contact your driver directly.
+        </p>
+      </header>
+
+      <!-- 2-Column Responsive Grid -->
+      <div class="main-grid">
+        
+        <!-- Left Card: Fare & Map Pin Calculator -->
+        <section class="mib-card">
+          <div class="card-title">
+            <span data-i18n="calcTitle">Distance & Fare Estimator</span>
+            <span style="font-size: 0.75rem; color: var(--text-secondary);">THB (฿)</span>
+          </div>
+
+          <div class="civic-banner">
+            <div class="civic-badge-group">
+              <span class="rs-tag">VIP</span>
+              <div>
+                <div class="civic-title">CNX PRIVATE CHAUFFEUR</div>
+                <div class="civic-spec" data-i18n="civicSub">Exclusive Sedan • 1–4 Passengers • Air-Con</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="origin-input" data-i18n="originLabel">Pickup Location</label>
+            <div class="input-row">
+              <input type="text" id="origin-input" class="mib-input" value="Chiang Mai Airport (CNX)" data-i18n-placeholder="originPlaceholder" />
+              <button type="button" id="btn-gps" class="btn-action-sm" data-i18n="gpsBtn">📍 GPS</button>
+              <button type="button" id="btn-pin-origin" class="btn-action-sm" data-i18n="pinBtn">🗺️ Pin</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dest-input" data-i18n="destLabel">Drop-off Destination</label>
+            <div class="input-row">
+              <input type="text" id="dest-input" class="mib-input" value="Nimman / Maya Mall" data-i18n-placeholder="destPlaceholder" />
+              <button type="button" id="btn-pin-dest" class="btn-action-sm" data-i18n="pinBtn">🗺️ Pin</button>
+            </div>
+
+            <div class="preset-chips">
+              <button type="button" class="chip-btn" data-origin="CNX Airport" data-dest="Old City / Tha Phae" data-km="6.5">Airport → Old City (6.5 km)</button>
+              <button type="button" class="chip-btn mountain-chip" data-origin="Old City" data-dest="Doi Suthep Temple" data-km="16">⛰️ Old City → Doi Suthep (16 km)</button>
+              <button type="button" class="chip-btn mountain-chip" data-origin="Chiang Mai City" data-dest="Mae Kampong" data-km="52">⛰️ City → Mae Kampong (52 km)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="distance-km" data-i18n="distanceInputLabel">
+              Distance (km) — Auto from Map or Manual Entry
+            </label>
+            <input type="number" id="distance-km" class="mib-input" value="6.5" min="0" step="0.5" />
+          </div>
+
+          <div class="fare-result-box">
+            <div>
+              <div class="fare-meta" data-i18n="estDistanceText">Distance</div>
+              <div id="display-km" class="fare-distance">6.5 km</div>
+              <div id="surcharge-badge" class="surcharge-pill" style="display: none;"></div>
+            </div>
+            <div class="fare-price-wrap">
+              <div class="fare-meta" data-i18n="estFareText">Estimated Fare</div>
+              <div id="display-fare" class="fare-price">฿178</div>
+            </div>
+          </div>
+
+          <p class="fare-note" data-i18n="fareNote">
+            *Mountain routes or long-distance trips include +฿100 to +฿300 adjustment. Confirm directly with driver.
+          </p>
+        </section>
+
+        <!-- Right Card: Direct Contact (ไม่โชว์เบอร์โทร กดแล้วโทร/แอดไลน์ทันที) -->
+        <aside class="mib-card">
+          <div class="card-title">
+            <span data-i18n="contactTitle">Direct Driver Contact</span>
+          </div>
+
+          <div class="driver-profile">
+            <div class="driver-avatar">CNX</div>
+            <div class="driver-info">
+              <h4 data-i18n="driverName">CNX Private Service</h4>
+              <p data-i18n="driverSub">Instant response • Chiang Mai City & Mountains</p>
+            </div>
+          </div>
+
+          <div class="contact-stack">
+            <a id="link-call" href="tel:+66952302308" class="contact-btn">
+              <span class="contact-btn-left">
+                <span class="contact-icon icon-call">📞</span>
+                <span data-i18n="callLabel">Call Driver Now</span>
+              </span>
+              <span>↗</span>
+            </a>
+
+            <a id="link-line" href="https://line.me/ti/p/c0t8rjZAVW" target="_blank" rel="noopener" class="contact-btn">
+              <span class="contact-btn-left">
+                <span class="contact-icon icon-line">LINE</span>
+                <span data-i18n="lineLabel">Add & Chat via LINE</span>
+              </span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <button type="button" id="btn-copy-summary" class="copy-summary-btn" data-i18n="copyBtn">
+            📋 Copy Trip & Price to Send in Chat
+          </button>
+        </aside>
+
+      </div>
+
+      <!-- Minimal Footer -->
+      <footer class="footer-minimal">
+        <div>© CNX Mobility Service</div>
+        <div class="footer-links">
+          <a href="driver.html" data-i18n="staffPortal">Driver / Admin Portal</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Interactive Map Picker Modal -->
+  <div id="map-modal" class="map-modal">
+    <div class="map-modal-box">
+      <div class="map-modal-header">
+        <h3 data-i18n="mapModalTitle">Tap on Map to Drop Pin</h3>
+        <button type="button" id="map-close-btn" class="map-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="leaflet-map"></div>
+      <div class="map-modal-footer">
+        <span id="map-coords-text" class="map-coords-text" data-i18n="mapHint">Tap anywhere in Chiang Mai to set location</span>
+        <button type="button" id="btn-confirm-pin" class="btn-confirm-pin" data-i18n="confirmPinBtn">Confirm Location</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/i18n-chiangmai.js"></script>
+  <script src="js/chiangmai.js"></script>
+  <script type="module" src="js/fleet-sync.js"></script>
+</body>
+</html>
